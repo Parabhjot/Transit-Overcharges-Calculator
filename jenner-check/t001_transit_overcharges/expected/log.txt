@@ -1,0 +1,59 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Transit Overcharges - Final.sas, run against a small sample of fare rows.
+5             Edits to the original: the PROC IMPORT of the spreadsheet is replaced by an
+6             inline sample table with the same columns (Month, Day, transit_agency, cost);
+7             'Agency Name' is set to 'CityTransit'; the daily threshold is set to 5.50.
+8             The two PROC SQL steps are otherwise as written. */
+9
+10         data transit_data;
+11           input Month Day transit_agency :$12. cost;
+12           datalines;
+29         ;
+30         run;
+
+NOTE: The data set WORK.TRANSIT_DATA has 16 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31
+32         proc sql; create table cost_per_day as
+33         select 	Month,
+34         		Day,
+35         		transit_agency,
+36         		sum(cost) as total_cost
+37         from transit_data
+38         group by month, day, transit_agency
+39         order by total_cost asc
+40         ;quit;
+NOTE: Table WORK.COST_PER_DAY created, with 8 rows and 4 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+41
+42         proc sql; create table overcharges as
+43         select *
+44         from cost_per_day
+45         where transit_agency = 'CityTransit' and total_cost > 5.50
+46         ;quit;
+NOTE: Table WORK.OVERCHARGES created, with 2 rows and 4 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+47
+48         proc print data=overcharges; run;
+
+NOTE: There were 2 observations read from the data set WORK.OVERCHARGES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

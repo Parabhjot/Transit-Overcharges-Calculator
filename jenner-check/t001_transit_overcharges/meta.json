@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_transit_overcharges",
+  "source_file": "Transit Overcharges - Final.sas",
+  "source_blob_sha": "3a1500ffed011a67d00308f4832b5c79aca51c9d",
+  "source_commit": "650789cb9034f6d21970ade0dbc381b6f66c015e",
+  "notes": "Daily fare totals per agency and the days exceeding a threshold; PROC IMPORT replaced by a 16-row inline sample, agency name and threshold filled in, PROC SQL steps unchanged."
+}

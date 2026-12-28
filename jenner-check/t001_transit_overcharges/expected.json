@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-28T06:45:46.302923Z",
+  "_captured_run_id": "r_9eeaa7981f574095b0eb3db0b6bfd0b1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TRANSIT_DATA has 16 observations and 4 variables.",
+    "NOTE: Table WORK.COST_PER_DAY created, with 8 rows and 4 columns.",
+    "NOTE: Table WORK.OVERCHARGES created, with 2 rows and 4 columns."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
